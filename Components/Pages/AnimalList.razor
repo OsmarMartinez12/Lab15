@@ -1,0 +1,62 @@
+﻿@using Zoologico.Models
+@using Zoologico.Services
+@inject AnimalService animalService
+
+<h3>Listado de Animales</h3>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Especie</th>
+            <th>Alimentación</th>
+            <th>Vida Máxima</th>
+            <th>Tipo</th>
+            <th>Información Extra</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var animal in animalService.Animales)
+        {
+            <tr>
+
+                <td>@animal.NombrePropio</td>
+                <td>@animal.Especie</td>
+                <td>@animal.TipoAlimentacion</td>
+                <td>@animal.TiempoMaximoVida</td>
+
+                @if (animal is Ave ave)
+                {
+                    <td>Ave</td>
+
+                    <td>
+                        Vuela:
+                        @(ave.Vuela ? "Sí" : "No")
+                        |
+                        Incubación:
+                        @ave.PeriodoIncubacion días
+                    </td>
+                }
+
+                @if (animal is Serpiente serpiente)
+                {
+                    <td>Serpiente</td>
+
+                    <td>
+                        Venenosa:
+                        @(serpiente.EsVenenosa ? "Sí" : "No")
+                        |
+                        Longitud:
+                        @serpiente.LongitudMaxima m
+                    </td>
+                }
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

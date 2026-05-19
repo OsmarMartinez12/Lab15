@@ -1,0 +1,134 @@
+﻿@using Zoologico.Models
+@using Zoologico.Services
+@inject AnimalService animalService
+
+<h3>Ingreso de Animales</h3>
+
+<select @bind="tipoAnimal">
+    <option value="Ave">Ave</option>
+    <option value="Serpiente">Serpiente</option>
+</select>
+
+<br />
+<br />
+
+<input class="form-control"
+       placeholder="Nombre"
+       @bind="nombre" />
+
+<br />
+
+<input class="form-control"
+       placeholder="Especie"
+       @bind="especie" />
+
+<br />
+
+<input class="form-control"
+       placeholder="Tipo Alimentación"
+       @bind="tipoAlimentacion" />
+
+<br />
+
+<input class="form-control"
+       type="number"
+       placeholder="Tiempo Máximo Vida"
+       @bind="tiempoVida" />
+
+<br />
+
+@if (tipoAnimal == "Ave")
+{
+    <label>¿Vuela?</label>
+    <input type="checkbox" @bind="vuela" />
+
+    <br />
+
+    <input class="form-control"
+           type="number"
+           placeholder="Período Incubación"
+           @bind="periodoIncubacion" />
+}
+
+@if (tipoAnimal == "Serpiente")
+{
+    <label>¿Es venenosa?</label>
+    <input type="checkbox" @bind="esVenenosa" />
+
+    <br />
+
+    <input class="form-control"
+           type="number"
+           placeholder="Longitud Máxima"
+           @bind="longitudMaxima" />
+}
+
+<br />
+
+<button class="btn btn-primary"
+        @onclick="GuardarAnimal">
+    Guardar
+</button>
+
+@code {
+
+    string tipoAnimal = "Ave";
+
+    string nombre = "";
+    string especie = "";
+    string tipoAlimentacion = "";
+
+    int tiempoVida;
+
+    bool vuela;
+    int periodoIncubacion;
+
+    bool esVenenosa;
+    double longitudMaxima;
+
+    void GuardarAnimal()
+    {
+        if (tipoAnimal == "Ave")
+        {
+            Ave ave = new(
+                nombre,
+                especie,
+                tipoAlimentacion,
+                tiempoVida,
+                vuela,
+                periodoIncubacion
+            );
+
+            animalService.AgregarAnimal(ave);
+        }
+        else
+        {
+            Serpiente serpiente = new(
+                nombre,
+                especie,
+                tipoAlimentacion,
+                tiempoVida,
+                esVenenosa,
+                longitudMaxima
+            );
+
+            animalService.AgregarAnimal(serpiente);
+        }
+
+        Limpiar();
+    }
+
+    void Limpiar()
+    {
+        nombre = "";
+        especie = "";
+        tipoAlimentacion = "";
+        tiempoVida = 0;
+
+        vuela = false;
+        periodoIncubacion = 0;
+
+        esVenenosa = false;
+        longitudMaxima = 0;
+    }
+}
